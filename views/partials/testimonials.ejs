@@ -1,0 +1,11 @@
+<% if(testimonials.length){ %>
+<section class="section" id="testimoni"><div class="container"><div class="section-head-row"><h2>Testimoni Pelanggan</h2><% if(currentPath!=="/testimoni"){ %><a class="text-link" href="/testimoni">Lihat Semua →</a><% } %></div><p class="muted">Foto, video dan ulasan pelanggan.</p>
+<div class="testimonial-filters" aria-label="Filter testimoni"><button type="button" class="btn btn-secondary active" data-filter="all" aria-pressed="true">Semua</button><button type="button" class="btn btn-secondary" data-filter="photo" aria-pressed="false">Foto</button><button type="button" class="btn btn-secondary" data-filter="video" aria-pressed="false">Video</button></div>
+<div class="testimonial-grid">
+<% for(const item of testimonials){const kind=item.mediaType || (item.imageUrl?'photo':'text');const photo=safeMedia(item.thumbnail||item.imageUrl); %>
+<article class="testimonial-card" data-kind="<%= kind %>">
+<% if(kind==='video'&&safeMedia(item.videoUrl)){ %><button class="testimonial-media" type="button" data-video="<%= safeMedia(item.videoUrl) %>" aria-label="Putar video testimoni <%= item.name %>"><% if(photo){ %><img src="<%= photo %>" loading="lazy" alt="Thumbnail video <%= item.name %>" width="320" height="320"><% } else { %><span class="media-placeholder">Video testimoni</span><% } %><span class="play-icon">▶</span></button><% } else if(kind==='photo'&&photo){ %><img class="testimonial-media" src="<%= photo %>" alt="Foto testimoni <%= item.name %>" loading="lazy" width="320" height="320"><% } %>
+<div class="card-content"><h3><%= item.name %></h3><span class="muted"><%= item.city %></span><% if(item.quote){ %><p><%= item.quote %></p><% } %></div></article>
+<% } %></div><p class="muted" id="testimoni-empty" hidden>Belum ada testimoni jenis ini.</p></div></section>
+<dialog id="video-dialog" aria-label="Video testimoni"><div class="video-dialog-bar"><strong>Video testimoni</strong><button type="button" data-close-video aria-label="Tutup video">×</button></div><video controls playsinline preload="none"></video><p><a id="external-video" target="_blank" rel="noopener" hidden>Buka tautan video</a></p></dialog>
+<% } %>

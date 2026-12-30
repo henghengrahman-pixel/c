@@ -1,0 +1,9 @@
+<header class="site-header"><div class="container header-inner">
+<a class="brand-mark" href="/" aria-label="Cathrine Slim Official Store"><span class="brand-title">Cathrine Slim</span><span class="brand-subtitle">Official Store</span></a>
+<button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Buka menu">☰</button>
+<nav class="main-nav" id="main-nav" aria-label="Navigasi utama">
+<% for (const [url,label] of [['/','Home'],['/produk','Produk'],['/rekomendasi','Rekomendasi'],['/artikel','Artikel'],['/tentang-kami','Tentang Kami'],['/jadi-mitra','Jadi Mitra'],['/promo','Promo']]) { const active=url==='/'?currentPath==='/':currentPath===url||currentPath.startsWith(url+'/'); %>
+<a href="<%= url %>" class="<%= active?'active':'' %>" <%- active?'aria-current="page"':'' %>><%= label %></a><% } %>
+</nav>
+<a href="<%= whatsappLink %>" class="header-cta" target="_blank" rel="noopener">Chat WhatsApp</a>
+</div></header>
